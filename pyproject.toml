@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ari3217-research-assistant"
+version = "0.1.0"
+description = "ARI3217 Task 27: research assistant over arXiv"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.4,<3",
+    "pandas>=3.1.1,<4",
+    "pyarrow>=26.0.1,<27",
+    "scipy>=1.18.1,<2",
+    "scikit-learn>=1.9.1,<2",
+    "PyYAML>=6.0.3,<7",
+    "joblib>=1.6.0,<2",
+    "kagglehub>=1.0.3,<2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9.2.0,<10"]
+
+[project.scripts]
+research-assistant-train = "research_assistant.train:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

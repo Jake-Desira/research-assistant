@@ -1,0 +1,70 @@
+{
+  "seed": 3217,
+  "snapshot": {
+    "kaggle_version": 309,
+    "md5": "a1d67fb3a320b2ae47ec6cf0b0723487",
+    "lines": 3224635,
+    "newest_update_date": "2026-10-23",
+    "built": "2026-11-11",
+    "seconds": 245
+  },
+  "split_sizes": {
+    "train": 30000,
+    "valid": 16271,
+    "test": 17020,
+    "stream": 69746
+  },
+  "router_terms": 17889,
+  "model_fitting_seconds": 2.8984213910007384,
+  "global_threshold": 0.325,
+  "metrics": [
+    {
+      "policy": "Top-1",
+      "split": "valid",
+      "micro_f1": 0.6083007178886122,
+      "macro_f1": 0.18377564749608627
+    },
+    {
+      "policy": "Top-1",
+      "split": "test",
+      "micro_f1": 0.6144223396957347,
+      "macro_f1": 0.1764455441623315
+    },
+    {
+      "policy": "Fixed 0.5",
+      "split": "valid",
+      "micro_f1": 0.7050017367141369,
+      "macro_f1": 0.4004075813274671
+    },
+    {
+      "policy": "Fixed 0.5",
+      "split": "test",
+      "micro_f1": 0.7069150361833288,
+      "macro_f1": 0.3875182311588852
+    },
+    {
+      "policy": "Global threshold",
+      "split": "valid",
+      "micro_f1": 0.726396859853103,
+      "macro_f1": 0.4932790726618438
+    },
+    {
+      "policy": "Global threshold",
+      "split": "test",
+      "micro_f1": 0.7255856709900749,
+      "macro_f1": 0.46728006934908173
+    },
+    {
+      "policy": "Per-category thresholds",
+      "split": "valid",
+      "micro_f1": 0.7257823931356812,
+      "macro_f1": 0.5691795027784098
+    },
+    {
+      "policy": "Per-category thresholds",
+      "split": "test",
+      "micro_f1": 0.7216315724155049,
+      "macro_f1": 0.5299413847410284
+    }
+  ]
+}

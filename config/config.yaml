@@ -1,0 +1,41 @@
+# Reproducibility
+SEED: 3217
+N_JOBS: 1
+
+# Dataset snapshot
+KAGGLE_HANDLE: "Cornell-University/arxiv"
+KAGGLE_VERSION: 309
+SNAPSHOT_FILE: "arxiv-metadata-oai-snapshot.json"
+SNAPSHOT_MD5: "a1d67fb3a320b2ae47ec6cf0b0723487"
+TEAM_CATS: ["cs.CL", "cs.IR", "cs.LG", "stat.ML"]
+DATA_DIR: "data"
+
+# Router data and training
+SAMPLE_START: "2024-07-01"
+TRAIN_END: "2025-07-01"
+VALID_END: "2025-10-01"
+TEST_END: "2026-01-01"
+N_TRAIN: 30000
+N_LABELS: 20
+
+# Retrieval and evaluation questions
+INDEX_START: "2025-10-01"
+GOLD_MONTH: "2026-09"
+DEV_MONTH: "2026-08"
+N_GOLD: 300
+K: 5
+
+# Reading capacity and question volume
+TEAM_SIZE: 8
+ABSTRACTS_PER_PERSON_WEEK: 15
+QUESTIONS_PER_WEEK: 200
+
+# Monitoring
+GATE_TOLERANCE: 0.03
+
+# Token and cost assumptions
+TOKENS_PER_WORD: 1.35
+PROMPT_OVERHEAD_TOKENS: 500
+ANSWER_TOKENS: 300
+EUR_PER_M_INPUT: 2.50
+EUR_PER_M_OUTPUT: 10.00
