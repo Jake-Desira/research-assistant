@@ -221,3 +221,19 @@ def text_column(column, mask, config, batch=20_000):
     for b in pq.ParquetFile(team_path).iter_batches(batch_size=batch, columns=[column]):
         values = b.column(0).to_pylist(); m = mask[at:at + len(values)]; at += len(values)
         yield from (v for v, k in zip(values, m) if k)
+
+
+def load_data(config):
+    """Build missing caches, then load the team's metadata."""
+    processed = config["PROCESSED"]
+
+    cache_files = [
+        processed / "27_arxiv_census.parquet",
+        processed / "27_arxiv_team.parquet",
+        processed / "27_snapshot.json",
+    ]
+
+    if not all(path.exists() for path in cache_files):
+        build_caches(config)
+
+    return load_cached_data(config)
