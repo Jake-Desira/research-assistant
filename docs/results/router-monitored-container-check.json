@@ -1,0 +1,25 @@
+{
+  "executed_at_utc": "2026-11-15T17:23:42.027711+00:00",
+  "image": {
+    "tag": "research-assistant:0.2.0",
+    "id": "sha256:6d8def25b31d3caed536fd55e5ff8ea43100b2456779f76e2713e1cde347d686",
+    "size_bytes": 1294649818,
+    "created": "2026-11-15T18:20:41.561262553+01:00",
+    "user": "10001:10001"
+  },
+  "model_version": "sha256:669bb20edf5698880fe69dda4045f4df211a3ad6ea5ae0f427f61c3eacf515ae",
+  "prediction_source_sha256": "b037efe3f4f3d33dfad3730213887c1ba592f6e632842638e81f7374ca935aed",
+  "papers_checked": 1,
+  "input_sha256": "ef6094dc72ce0bbc3f90e3e052ebb04c8d4ca950ec063c1aaf9da631604f38dd",
+  "returned_categories_match": true,
+  "max_returned_probability_difference": 0.0,
+  "comparison_scope": "Returned above-threshold categories/probabilities, not all raw category scores or model accuracy.",
+  "container_prediction_events": 1,
+  "container_completed_requests": 1,
+  "raw_input_text_logged": false,
+  "host_prediction_seconds": 0.032239045001915656,
+  "container_prediction_seconds": 0.031697064001491526,
+  "container_process_wall_seconds": 3.4862191440006427,
+  "timing_scope": "One smoke check. Process wall time includes Docker startup and model loading; prediction_seconds excludes them. Neither is an online p95 measurement.",
+  "raw_outputs": "/home/jaked/ari3217/research-assistant/artifacts/container-monitoring-check/20261115T172342.026196Z"
+}

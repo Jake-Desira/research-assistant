@@ -1,0 +1,13 @@
+{
+  "source": "Session 4 supplied monitoring/monitoring/grafana/dashboards/model-service.json",
+  "source_sha256": "9a2a6b6ec9af9f0499254038d45562d344e2b430529723560b33b4a04db3508f",
+  "source_dashboard_title": "Model Service",
+  "source_dashboard_uid": "adzvx28",
+  "adaptations": [
+    "Router metric names and character units",
+    "Separate batch-call and paper counters",
+    "Prediction-work timing scope",
+    "Cumulative batch observations remain visible after a job exits",
+    "Local read-only viewer configuration; pinned lecture image versions"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "executed_at_utc": "2026-11-15T18:22:12.000955+00:00",
+  "dashboard_url_wsl": "http://127.0.0.1:3000/d/research-router",
+  "prometheus_url_wsl": "http://127.0.0.1:9090",
+  "metrics_url_wsl": "http://127.0.0.1:9108/metrics",
+  "prediction_image": {
+    "tag": "research-assistant:0.2.0",
+    "id": "sha256:6d8def25b31d3caed536fd55e5ff8ea43100b2456779f76e2713e1cde347d686"
+  },
+  "monitoring_image": {
+    "id": "sha256:b51bd7942f64d949d9d4ff6370547363b1e821cb744c374eeea8b9084aadb60a",
+    "size_bytes": 177375226,
+    "user": "10001:10001"
+  },
+  "monitor_source_sha256": {
+    "monitoring.py": "de5a5f455161f8610422407d73fc05b42a2061523022f9df23d1148e400af7a6",
+    "monitoring.html": "cf6a41470dc234e752c6677f1f0f2ff27471695a88a95236213abdfd41f80d08"
+  },
+  "model_version": "sha256:669bb20edf5698880fe69dda4045f4df211a3ad6ea5ae0f427f61c3eacf515ae",
+  "stack_images": {
+    "prometheus": {
+      "image_id": "sha256:2b23972d85f7f1350cde18fb61239d6fc8669a5b8fe162ab569373d3ad3463d2",
+      "size_bytes": 361737701
+    },
+    "grafana": {
+      "image_id": "sha256:7b22f3edf947329d75eba7a62d9f6ea1ac1e786736813ef7a98cfb275a52e49b",
+      "size_bytes": 1938167360
+    }
+  },
+  "before": {
+    "completed_requests": 125,
+    "predicted_papers": 15455,
+    "failed_requests": 0
+  },
+  "after": {
+    "completed_requests": 126,
+    "predicted_papers": 15456,
+    "failed_requests": 0
+  },
+  "after_real_load": {
+    "completed_requests": 251,
+    "predicted_papers": 30911,
+    "failed_requests": 0
+  },
+  "real_week_batch_summary": {
+    "report": "/home/jaked/ari3217/research-assistant/artifacts/operational-logs/20261115T182154.999042Z/report.json",
+    "panel": "/home/jaked/ari3217/research-assistant/artifacts/operational-logs/20261115T182154.999042Z/panel.png",
+    "week": "2026-09-28 to 2026-10-04",
+    "unique_papers": 3091,
+    "model_load_seconds": 1.3059914570039837,
+    "completed_requests": 125,
+    "logged_predictions": 15455,
+    "failed_requests": 0,
+    "median_week_wall_seconds": 0.3706053220012109,
+    "median_papers_per_second": 8340.409099656428
+  },
+  "new_container_predictions": 1,
+  "returned_predictions_match_host": true,
+  "metrics_endpoint_checked": true,
+  "input_and_duration_histograms_checked": true,
+  "container_restart_preserved_totals": true,
+  "invalid_log_records": 0,
+  "prometheus_target_up": true,
+  "prometheus_totals_match_exporter": true,
+  "grafana_dashboard_provisioned": true,
+  "grafana_datasource_query_verified": true,
+  "grafana_panel_queries_checked": [
+    {
+      "panel": "Completed batch requests",
+      "expression": "sum(router_requests_total{outcome=\"success\"})",
+      "series": 1
+    },
+    {
+      "panel": "Logged paper predictions",
+      "expression": "sum(router_predictions_total)",
+      "series": 1
+    },
+    {
+      "panel": "Failed batch requests",
+      "expression": "sum(router_requests_total{outcome=\"failure\"})",
+      "series": 1
+    },
+    {
+      "panel": "Mean input characters",
+      "expression": "sum(router_input_characters_sum) / sum(router_input_characters_count)",
+      "series": 1
+    },
+    {
+      "panel": "Batch request rate",
+      "expression": "sum(rate(router_requests_total[1m]))",
+      "series": 1
+    },
+    {
+      "panel": "Mean batch prediction work",
+      "expression": "sum(router_prediction_work_seconds_sum) / sum(router_prediction_work_seconds_count)",
+      "series": 1
+    },
+    {
+      "panel": "Input length: mean and estimated median",
+      "expression": "sum(router_input_characters_sum) / sum(router_input_characters_count)",
+      "series": 1
+    },
+    {
+      "panel": "Input length: mean and estimated median",
+      "expression": "histogram_quantile(0.5, sum by (le) (router_input_characters_bucket))",
+      "series": 1
+    },
+    {
+      "panel": "Cumulative input-length buckets",
+      "expression": "sum by (le) (router_input_characters_bucket)",
+      "series": 8
+    },
+    {
+      "panel": "Last successful batch request",
+      "expression": "1000 * max(router_last_success_timestamp_seconds)",
+      "series": 1
+    }
+  ],
+  "raw_outputs": "/home/jaked/ari3217/research-assistant/artifacts/operational-container-check/20261115T182100.963569Z",
+  "timing_scope": "This is a live metrics/deployment check. Use the separate real-week batch report for measured throughput; request prediction time excludes model loading and log writing."
+}

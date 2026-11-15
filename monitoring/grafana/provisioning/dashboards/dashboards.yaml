@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: research-router
+    folder: Research assistant
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 5
+    options:
+      path: /var/lib/grafana/dashboards

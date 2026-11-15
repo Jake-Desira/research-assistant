@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-11-15T18:01:29.710978+00:00",
+  "configured_kaggle_version": 309,
+  "configured_snapshot_md5": "a1d67fb3a320b2ae47ec6cf0b0723487",
+  "searched_directories": [
+    "/home/jaked/ari3217/research-assistant/data/raw/arxiv",
+    "/home/jaked/.cache/kagglehub/datasets/cornell-university/arxiv/versions/309",
+    "/home/jaked/.cache/kagglehub/datasets/Cornell-University/arxiv/versions/309"
+  ],
+  "download_performed": false,
+  "git_revision": "5aac9e786cb2edd121a82b5fba0c60aff8834710",
+  "status": "verified",
+  "raw_snapshot_rehashed": true,
+  "source_file": "/home/jaked/.cache/kagglehub/datasets/Cornell-University/arxiv/versions/309/arxiv-metadata-oai-snapshot.json",
+  "zip_member": null,
+  "snapshot_bytes_hashed": 5649388235,
+  "computed_snapshot_md5": "a1d67fb3a320b2ae47ec6cf0b0723487",
+  "matches_configured_md5": true,
+  "hashing_seconds": 7.623110861997702
+}

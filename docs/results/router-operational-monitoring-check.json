@@ -1,0 +1,30 @@
+{
+  "dashboard_url_wsl": "http://127.0.0.1:9109/",
+  "metrics_url_wsl": "http://127.0.0.1:9109/metrics",
+  "test_suite": "17 passed in 2.10s",
+  "live_updates_observed": true,
+  "restart_recovered_identical_totals": true,
+  "completed_requests": 125,
+  "logged_predictions": 15455,
+  "failed_requests": 0,
+  "invalid_log_records": 0,
+  "mean_input_characters": 1526.324490456163,
+  "benchmark_summary": {
+    "report": "/home/jaked/ari3217/research-assistant/artifacts/operational-logs/20261115T175248.299142Z/report.json",
+    "panel": "/home/jaked/ari3217/research-assistant/artifacts/operational-logs/20261115T175248.299142Z/panel.png",
+    "week": "2026-09-28 to 2026-10-04",
+    "unique_papers": 3091,
+    "model_load_seconds": 1.3784739950024232,
+    "completed_requests": 125,
+    "logged_predictions": 15455,
+    "failed_requests": 0,
+    "median_week_wall_seconds": 0.3294402640021872,
+    "median_papers_per_second": 9382.581116373434
+  },
+  "source_sha256": {
+    "src/research_assistant/monitoring.py": "de5a5f455161f8610422407d73fc05b42a2061523022f9df23d1148e400af7a6",
+    "src/research_assistant/monitoring.html": "cf6a41470dc234e752c6677f1f0f2ff27471695a88a95236213abdfd41f80d08",
+    "src/research_assistant/predict.py": "b037efe3f4f3d33dfad3730213887c1ba592f6e632842638e81f7374ca935aed"
+  },
+  "scope": "WSL host exporter and batch run. Container deployment remains a separate check."
+}

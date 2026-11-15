@@ -1,0 +1,11 @@
+{
+  "model_version": "sha256:669bb20edf5698880fe69dda4045f4df211a3ad6ea5ae0f427f61c3eacf515ae",
+  "cli_matches_direct_saved_model": true,
+  "input_papers": 2,
+  "logged_predictions": 2,
+  "completed_requests": 1,
+  "raw_titles_or_abstracts_logged": false,
+  "input_sha256": "66ac97ac255305754601a38203d767201f7b7182ba37bf64ce4af50f4a980d93",
+  "test_suite": "13 passed in 1.66s",
+  "git_diff_check": ""
+}

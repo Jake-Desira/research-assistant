@@ -1,0 +1,8 @@
+{
+  "wheel_file": "/home/jaked/ari3217/research-assistant/artifacts/monitoring-package-check/ari3217_research_assistant-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "95c8c79486818829a05c0495921b8c11bdc0455b25e084cbef3ccf95917c96ec",
+  "monitoring_module_included": true,
+  "dashboard_html_included": true,
+  "packaged_files_match_source": true,
+  "dependency_changes": false
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research assistant · Batch monitoring</title>
+<style>
+  :root{font-family:system-ui,sans-serif;color:#163339;background:#f3f7f6}
+  body{max-width:1180px;margin:35px auto;padding:0 24px}h1{font-size:30px;margin:4px 0 8px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;color:#41706d;font-weight:700}p{line-height:1.55}
+  .muted{color:#54716f}.status{padding:10px 14px;background:#e2f1ea;border-radius:8px;display:inline-block}
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:24px 0}
+  .card,.chart,.details{background:white;border:1px solid #d8e5e1;border-radius:12px;padding:18px}
+  .value{font-size:29px;font-weight:700;margin-top:12px}.label{font-size:13px;color:#496b68}
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.chart h2{font-size:17px;margin:0 0 6px}
+  svg{width:100%;height:220px;margin-top:12px}svg text{fill:#597370;font-size:11px}
+  .details{margin-top:18px;font-size:13px}.details p{margin:6px 0}.versions{overflow-wrap:anywhere;font-family:monospace}
+  a{color:#126d68}.error{background:#ffe3d9;color:#8d3418}footer{margin-top:20px;font-size:12px;color:#54716f}
+  @media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}}
+</style>
+<div class="eyebrow">RESEARCH ASSISTANT / WEEKLY ROUTING</div>
+<h1>Batch monitoring</h1>
+<p class="muted">Live totals from retained prediction logs. The dashboard refreshes every three seconds.</p>
+<div id="status" class="status">Connecting to prediction logs…</div>
+<div class="cards">
+ <div class="card"><div class="label">Completed batch requests</div><div class="value" id="requests">—</div></div>
+ <div class="card"><div class="label">Logged paper predictions</div><div class="value" id="papers">—</div></div>
+ <div class="card"><div class="label">Failed requests</div><div class="value" id="failures">—</div></div>
+ <div class="card"><div class="label">Mean prediction work / request</div><div class="value" id="duration">—</div></div>
+ <div class="card"><div class="label">Mean input length / paper</div><div class="value" id="inputs">—</div></div>
+</div>
+<div class="charts">
+ <div class="chart"><h2>Recent batch prediction durations</h2><div class="label">Preprocessing, scoring and formatting · milliseconds</div><svg id="latency" viewBox="0 0 480 220" role="img" aria-label="Recent batch prediction durations"></svg></div>
+ <div class="chart"><h2>Title + abstract length</h2><div class="label">Paper observations by character range · repeated replays count again</div><svg id="lengths" viewBox="0 0 480 220" role="img" aria-label="Input length histogram"></svg></div>
+</div>
+<div class="details">
+ <p><strong>Timing scope:</strong> prediction work excludes model loading, log writing and container startup. Request durations depend on batch size. This view does not establish an online p95 or an availability guarantee.</p>
+ <p><strong>Last completed request:</strong> <span id="last">—</span></p>
+ <p><strong>Source log files:</strong> <span id="files">—</span> · <strong>Invalid complete records:</strong> <span id="invalid">—</span></p>
+ <p><strong>Saved model fingerprints:</strong></p><div class="versions" id="models">—</div>
+</div>
+<footer>Raw titles, abstracts and author names are not displayed. Keep the append-only logs to reconstruct totals after a monitor restart. <a href="/metrics">Prometheus metrics</a> · <a href="/api/metrics">JSON metrics</a></footer>
+<script>
+const ns='http://www.w3.org/2000/svg';
+function node(tag,attrs,text){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e}
+function axes(svg,max,unit){svg.replaceChildren();svg.append(node('path',{d:'M42 12 V180 H470',fill:'none',stroke:'#b8ceca'}));svg.append(node('text',{x:4,y:20},max.toFixed(max<10?1:0)+unit));svg.append(node('text',{x:22,y:183},'0'))}
+function durations(rows){const svg=document.getElementById('latency');const vals=rows.map(r=>r.milliseconds),max=Math.max(1,...vals)*1.1;axes(svg,max,'');if(!vals.length)return;const coords=vals.map((v,i)=>`${42+i*425/Math.max(1,vals.length-1)},${180-v/max*160}`);svg.append(node('polyline',{points:coords.join(' '),fill:'none',stroke:'#187a70','stroke-width':2.3}));if(vals.length===1)svg.append(node('circle',{cx:42,cy:180-vals[0]/max*160,r:3,fill:'#187a70'}));svg.append(node('text',{x:42,y:207},'Earlier requests'));svg.append(node('text',{x:375,y:207},'Most recent'))}
+function histogram(rows){const svg=document.getElementById('lengths'),max=Math.max(1,...rows.map(r=>r.count))*1.1;axes(svg,max,'');const labels=['≤500','501–1k','1k–1.5k','1.5k–2k','2k–3k','3k–5k','5k–10k','>10k'];rows.forEach((r,i)=>{const x=48+i*52,height=r.count/max*160;svg.append(node('rect',{x,y:180-height,width:37,height,rx:3,fill:'#287d8e'}));svg.append(node('text',{x:x+18.5,y:201,'text-anchor':'middle','font-size':9},labels[i]));})}
+function show(id,value){document.getElementById(id).textContent=value}
+const fmt=v=>v===null?'—':Number(v).toLocaleString(undefined,{maximumFractionDigits:1});
+async function refresh(){const status=document.getElementById('status');try{const response=await fetch('/api/metrics',{cache:'no-store'});if(!response.ok)throw Error('Metrics unavailable');const d=await response.json();show('requests',fmt(d.completed_requests));show('papers',fmt(d.predicted_papers));show('failures',fmt(d.failed_requests));show('duration',fmt(d.mean_success_prediction_ms)+' ms');show('inputs',fmt(d.mean_input_characters)+' chars');show('last',d.last_success_utc?new Date(d.last_success_utc).toLocaleString('en-GB'):'No completed request yet');show('files',d.log_files);show('invalid',d.invalid_log_records);show('models',d.model_versions.join(' · ')||'No model observed yet');durations(d.recent_requests);histogram(d.input_histogram);status.textContent='Connected · Refreshed '+new Date(d.refreshed_at_utc).toLocaleTimeString('en-GB');status.className='status'}catch(error){status.textContent='Metrics unavailable · retrying in three seconds';status.className='status error'}}
+refresh();setInterval(refresh,3000);
+</script>
+</html>
