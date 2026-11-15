@@ -1,0 +1,10 @@
+{
+  "image": "research-assistant:0.1.0",
+  "image_id": "sha256:f2017ec54434c8807ea8781f3c7cbd097d232f13843ac713aec52ff17d3d954f",
+  "image_size_bytes": 1294403032,
+  "papers_checked": 1,
+  "categories_match": true,
+  "maximum_returned_probability_difference": 0.0,
+  "relative_tolerance": 1e-07,
+  "absolute_tolerance": 1e-09
+}
