@@ -1,0 +1,92 @@
+{
+  "counts": {
+    "rows_checked": 165588,
+    "comparable_rows": 165588,
+    "unsupported_or_invalid_id": 0,
+    "invalid_v1_date": 0,
+    "same_month": 156344,
+    "announcement_month_later": 9244,
+    "announcement_month_earlier": 0
+  },
+  "announcement_minus_submission_months": {
+    "0": 156344,
+    "1": 8082,
+    "2": 944,
+    "3": 188,
+    "4": 16,
+    "5": 10,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1
+  },
+  "submitted_before_cutoff_but_announced_in_cutoff_month_or_later": {
+    "TRAIN_END": {
+      "cutoff": "2025-07-01",
+      "papers": 252
+    },
+    "VALID_END": {
+      "cutoff": "2025-10-01",
+      "papers": 360
+    },
+    "TEST_END": {
+      "cutoff": "2026-01-01",
+      "papers": 291
+    }
+  },
+  "gold_month": {
+    "month": "2026-09",
+    "scope": "all cached team papers submitted in this month, not the sampled golden questions",
+    "team_papers_submitted_in_gold_month": 8271,
+    "same_month": 7911,
+    "announcement_month_later": 360,
+    "announcement_month_earlier": 0
+  },
+  "examples_of_later_announcement_month": [
+    {
+      "id": "2408.00004",
+      "v1_submission_date": "2024-07-18",
+      "first_announcement_month": "2024-08"
+    },
+    {
+      "id": "2408.00005",
+      "v1_submission_date": "2024-07-18",
+      "first_announcement_month": "2024-08"
+    },
+    {
+      "id": "2408.00006",
+      "v1_submission_date": "2024-07-21",
+      "first_announcement_month": "2024-08"
+    },
+    {
+      "id": "2408.00008",
+      "v1_submission_date": "2024-07-23",
+      "first_announcement_month": "2024-08"
+    },
+    {
+      "id": "2408.00014",
+      "v1_submission_date": "2024-07-27",
+      "first_announcement_month": "2024-08"
+    }
+  ],
+  "interpretation": "Different submission and announcement months can be legitimate. An earlier announcement month needs source verification; it is not automatically a proven error. Month resolution cannot establish exact public-availability days. This audit does not change the baseline data, splits or metrics.",
+  "arxiv_documentation": "https://info.arxiv.org/help/availability.html",
+  "provenance": {
+    "executed_at_utc": "2026-11-15T16:43:03.984034+00:00",
+    "git_revision": "338a022b88cdfbb597cc65eb4d79c21dcf590099",
+    "tracked_changes_present": false,
+    "audit_script_sha256": "39f230d17860eb44a74cce2a1468eec94a8bd5bb399da3af4ea3ff56459e2308",
+    "configured_kaggle_version": 309,
+    "configured_snapshot_md5": "a1d67fb3a320b2ae47ec6cf0b0723487",
+    "cache_file": "/home/jaked/ari3217/research-assistant/data/processed/27_arxiv_team.parquet",
+    "cache_pin": {
+      "kaggle_version": 309,
+      "md5": "a1d67fb3a320b2ae47ec6cf0b0723487",
+      "lines": 3224635,
+      "newest_update_date": "2026-10-23",
+      "built": "2026-11-11",
+      "seconds": 245
+    },
+    "raw_snapshot_rehashed": false
+  }
+}
