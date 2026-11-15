@@ -8,8 +8,9 @@ import numpy as np
 
 from sklearn.metrics import f1_score
 
+from .predict import predict_probabilities
 from .config import load_config
-from .data import load_cached_data, prepare_router_data
+from .data import load_cached_data, prepare_router_data, text_column
 from .model import (build_text_counts, fit_router, fit_router_features, choose_thresholds, top1)
 
 
@@ -146,6 +147,60 @@ def main():
     print(f"Saved model: {model_path}")
     print(f"Saved results: {metrics_path}")
     print("Reload check passed: probabilities match")
+
+    # Find these test papers' original positions in the Parquet cache.
+    source_positions = np.flatnonzero(
+        prepared["keep_mask"]
+    )[sample_rows]
+
+    sample_mask = np.zeros(
+        len(prepared["keep_mask"]), dtype=bool
+    )
+    sample_mask[source_positions] = True
+
+    papers = [
+        {"title": title, "abstract": abstract}
+        for title, abstract in zip(
+            text_column("title", sample_mask, config),
+            text_column("abstract", sample_mask, config),
+        )
+    ]
+
+    assert len(papers) == len(sample_rows)
+
+    # Process the raw text through the prediction entry point.
+    serving_probabilities = predict_probabilities(papers, restored)
+    expected_probabilities = P_test[:len(sample_rows)]
+
+    np.testing.assert_allclose(
+        serving_probabilities,
+        expected_probabilities,
+        rtol=1e-7,
+        atol=1e-9,
+    )
+
+    np.testing.assert_array_equal(
+        serving_probabilities >= restored["thresholds"],
+        expected_probabilities >= per_category,
+    )
+
+    difference = float(np.max(np.abs(
+        serving_probabilities - expected_probabilities
+    )))
+
+    report["training_serving_check"] = {
+        "papers_checked": len(papers),
+        "maximum_probability_difference": difference,
+        "relative_tolerance": 1e-7,
+        "absolute_tolerance": 1e-9,
+        "category_decisions_match": True,
+    }
+
+    with metrics_path.open("w", encoding="utf-8") as file:
+        json.dump(report, file, indent=2)
+
+    print(f"Training-serving check passed on {len(papers)} papers")
+    print(f"Maximum probability difference: {difference}")
 
 if __name__ == "__main__":
     main()
