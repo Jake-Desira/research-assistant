@@ -63,7 +63,8 @@ def build_caches(config):
     cen, tm, w_cen, w_tm = [], [], None, None
     with open_snapshot(config) as fh:
         for line in fh:
-            md5.update(line); n += 1
+            md5.update(line)
+            n += 1
             r = json.loads(line)
             vs, cats, ap = r["versions"], r["categories"], r.get("authors_parsed") or []
             newest = max(newest, r["update_date"])
@@ -79,17 +80,21 @@ def build_caches(config):
                 w_cen = _flush(cen, CENSUS_COLS, w_cen, census_path, config)
             if len(tm) >= 50_000:
                 w_tm = _flush(tm, TEAM_COLS, w_tm, team_path, config)
-    w_cen = _flush(cen, CENSUS_COLS, w_cen, census_path, config); 
+    w_cen = _flush(cen, CENSUS_COLS, w_cen, census_path, config)
     w_tm = _flush(tm, TEAM_COLS, w_tm, team_path, config)
-    w_cen.close(); w_tm.close()
+    w_cen.close()
+    w_tm.close()
     json.dump({"kaggle_version": config["KAGGLE_VERSION"], "md5": md5.hexdigest(), "lines": n, "newest_update_date": newest,
                "built": time.strftime("%Y-%m-%d"), "seconds": round(time.time() - t0)}, open(pin_path, "w"), indent=1)
     print(f"streamed {n:,} records in {time.time()-t0:.0f}s")
 
 def _flush(rows, cols, writer, path, config):
     '''Write one chunk of records to a Parquet file; returns the open writer.'''
-    df = pd.DataFrame.from_records(rows, columns=cols); rows.clear()
-    to_ts = lambda s: pd.to_datetime(s, format=V_FMT, utc=True).dt.tz_localize(None).astype("datetime64[s]")
+    df = pd.DataFrame.from_records(rows, columns=cols)
+    rows.clear()
+    def to_ts(s):
+        return pd.to_datetime(s, format=V_FMT, utc=True).dt.tz_localize(None).astype("datetime64[s]")
+
     for c in ("v1", "vlast"):
         if c in df:
             df[c] = to_ts(df[c])
@@ -219,7 +224,9 @@ def text_column(column, mask, config, batch=20_000):
     team_path = config["PROCESSED"] / "27_arxiv_team.parquet"
     at = 0
     for b in pq.ParquetFile(team_path).iter_batches(batch_size=batch, columns=[column]):
-        values = b.column(0).to_pylist(); m = mask[at:at + len(values)]; at += len(values)
+        values = b.column(0).to_pylist()
+        m = mask[at:at + len(values)]
+        at += len(values)
         yield from (v for v, k in zip(values, m) if k)
 
 

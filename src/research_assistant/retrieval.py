@@ -8,12 +8,15 @@ from .model import TOKEN, analyse
 
 def bm25_weights(C, k1=1.5, b=0.75, eps=0.25):
     '''BM25 (Okapi, as rank_bm25 computes it) as a sparse document × term matrix: score = W @ query_counts.'''
-    C = C.tocsr().astype(np.float32); n = C.shape[0]
+    C = C.tocsr().astype(np.float32)
+    n = C.shape[0]
     df = np.bincount(C.indices, minlength=C.shape[1])
     idf = np.log(n - df + 0.5) - np.log(df + 0.5)
     idf = np.where(idf < 0, eps * idf.mean(), idf)
-    dl = np.asarray(C.sum(1)).ravel(); row = np.repeat(np.arange(n), np.diff(C.indptr))
-    W = C.copy(); W.data = (idf[C.indices] * C.data * (k1 + 1) / (C.data + k1 * (1 - b + b * dl[row] / dl.mean()))).astype(np.float32)
+    dl = np.asarray(C.sum(1)).ravel()
+    row = np.repeat(np.arange(n), np.diff(C.indptr))
+    W = C.copy()
+    W.data = (idf[C.indices] * C.data * (k1 + 1) / (C.data + k1 * (1 - b + b * dl[row] / dl.mean()))).astype(np.float32)
     return W
 
 def make_questions(idx, month, n, seed):
@@ -25,7 +28,8 @@ def make_questions(idx, month, n, seed):
     for j, p in enumerate(idx[idx.month == month].sample(n, random_state=seed).itertuples()):
         rows.append({"family": "title lookup", "question": p.title, "target": pos[p.id], "surname": "", "error": ""})
         words = [w for w in re.findall(r"[A-Za-z][A-Za-z\-]{3,}", p.title) if w.lower() not in ENGLISH_STOP_WORDS]
-        names = p.surnames.split("|"); sur = names[0]
+        names = p.surnames.split("|")
+        sur = names[0]
         if words and sur:
             kw = " ".join(r.choice(words, min(3, len(words)), replace=False))
             rows.append({"family": "remembered paper", "question": f"the {p.v1.year} paper by {sur} about {kw}",
@@ -39,7 +43,8 @@ def make_questions(idx, month, n, seed):
             elif error == "a co-author's name":
                 name = names[1 + r_err.integers(len(names) - 1)]
             else:                                             # drop one inner letter
-                i = 1 + r_err.integers(len(sur) - 2); name = sur[:i] + sur[i + 1:]
+                i = 1 + r_err.integers(len(sur) - 2)
+                name = sur[:i] + sur[i + 1:]
             rows.append({"family": "remembered, one detail wrong", "question": f"the {yr} paper by {name} about {kw}",
                          "target": pos[p.id], "surname": name, "error": error})
     return pd.DataFrame(rows)
@@ -52,9 +57,11 @@ def scores(M, transform, questions, batch=100):
 
 def ranks_of(score_fn, qs):
     '''Pessimistic rank of the target (ties count against it), one per question.'''
-    out = np.zeros(len(qs), dtype=int); tgt = qs.target.to_numpy()
+    out = np.zeros(len(qs), dtype=int)
+    tgt = qs.target.to_numpy()
     for s, S in score_fn(qs.question.tolist()):
-        j = np.arange(S.shape[1]); t = S[tgt[s:s + S.shape[1]], j]
+        j = np.arange(S.shape[1])
+        t = S[tgt[s:s + S.shape[1]], j]
         out[s:s + S.shape[1]] = (S >= t).sum(0)
     return out
 

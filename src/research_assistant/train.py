@@ -1,3 +1,8 @@
+import hashlib
+import subprocess
+
+import mlflow
+
 import argparse
 import time
 import json
@@ -17,6 +22,8 @@ from .model import (build_text_counts, fit_router, fit_router_features, choose_t
 def main():
     parser = argparse.ArgumentParser(description="Train the given router.")
     parser.add_argument("--config", default="config/config.yaml")
+    parser.add_argument("--output-dir", default="artifacts")
+    parser.add_argument("--split", choices=("chronological", "random"), default="chronological")
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -24,6 +31,20 @@ def main():
     prepared = prepare_router_data(team, config)
 
     splits = prepared["splits"]
+    if args.split == "random":
+        pool = np.concatenate([splits["train"], splits["valid"], splits["test"]])
+        rng = np.random.default_rng(config["SEED"])
+        shuffled = rng.permutation(pool)
+
+        train_end = len(splits["train"])
+        valid_end = train_end + len(splits["valid"])
+
+        splits = {
+            "train": np.sort(shuffled[:train_end]),
+            "valid": np.sort(shuffled[train_end:valid_end]),
+            "test": np.sort(shuffled[valid_end:]),
+            "stream": splits["stream"],
+        }
     targets = prepared["targets"]
 
     for name, rows in splits.items():
@@ -94,7 +115,7 @@ def main():
                 f"micro-F1={micro:.3f}, macro-F1={macro:.3f}"
             )
 
-    output_dir = Path("artifacts")
+    output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     bundle = {
@@ -201,6 +222,44 @@ def main():
 
     print(f"Training-serving check passed on {len(papers)} papers")
     print(f"Maximum probability difference: {difference}")
+
+    mlflow.set_tracking_uri("sqlite:///artifacts/mlflow.db")
+    mlflow.set_experiment("rd2-router")
+
+    cache_path = config["PROCESSED"] / "27_arxiv_team.parquet"
+    with cache_path.open("rb") as file:
+        data_sha256 = hashlib.file_digest(file, "sha256").hexdigest()
+
+    test_result = next(
+        row for row in results
+        if row["split"] == "test" and row["policy"] == "Per-category thresholds"
+    )
+
+    with mlflow.start_run(run_name=args.split) as run:
+        mlflow.log_params({
+            "split": "chronological",
+            "seed": config["SEED"],
+            "n_train": config["N_TRAIN"],
+            "n_labels": config["N_LABELS"],
+            "holdout_start": config["VALID_END"].date().isoformat(),
+            "holdout_end_exclusive": config["TEST_END"].date().isoformat(),
+            "configured_holdout_sha256": config["HOLDOUT_SHA256"],
+            "data_sha256": data_sha256,
+            "git_commit": subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], text=True
+            ).strip(),
+            "git_dirty": bool(subprocess.check_output(
+                ["git", "status", "--porcelain"], text=True
+            ).strip()),
+        })
+        mlflow.log_metrics({
+            "test_micro_f1": test_result["micro_f1"],
+            "test_macro_f1": test_result["macro_f1"],
+            "model_fitting_seconds": training_seconds,
+        })
+        mlflow.log_artifact(str(metrics_path))
+        mlflow.log_artifact(str(model_path))
+        print(f"MLflow run ID: {run.info.run_id}")
 
 if __name__ == "__main__":
     main()

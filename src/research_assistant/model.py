@@ -31,7 +31,9 @@ class Counts:
         for d in docs:
             c = Counter(lookup(t, len(self.vocab)) if grow else lookup(t) for t in analyse(d))
             c.pop(None, None)
-            indices.extend(c.keys()); data.extend(c.values()); indptr.append(len(indices))
+            indices.extend(c.keys())
+            data.extend(c.values())
+            indptr.append(len(indices))
         return sp.csr_matrix((np.frombuffer(data, np.float32), np.frombuffer(indices, np.int32), np.frombuffer(indptr, np.int64)),
                              shape=(len(indptr) - 1, len(self.vocab)))
     def fit_transform(self, docs):
@@ -77,7 +79,7 @@ def fit_router(X_train, y_train, config):
     return OneVsRestClassifier(clf, n_jobs=config["N_JOBS"]).fit(X_train, y_train)
 
 def top1(P):
-    out = np.zeros(P.shape, dtype=np.int8); 
+    out = np.zeros(P.shape, dtype=np.int8)
     out[np.arange(len(P)), P.argmax(1)] = 1
     return out
 
