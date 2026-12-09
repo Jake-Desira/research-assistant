@@ -237,7 +237,7 @@ def main():
 
     with mlflow.start_run(run_name=args.split) as run:
         mlflow.log_params({
-            "split": "chronological",
+            "split": args.split,
             "seed": config["SEED"],
             "n_train": config["N_TRAIN"],
             "n_labels": config["N_LABELS"],
