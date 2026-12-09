@@ -1,3 +1,8 @@
+import matplotlib
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt
+
 import hashlib
 import json
 import subprocess
@@ -132,6 +137,65 @@ report.to_csv(report_path, index=False)
 
 print(report.to_string(index=False))
 
+dates = pd.to_datetime(report["week_start"])
+
+partial = (
+    (dates < config["VALID_END"])
+    | (dates + pd.Timedelta(days=7) > config["TEST_END"])
+)
+
+fig, (ax_psi, ax_f1) = plt.subplots(
+    2, 1, sharex=True, figsize=(10, 6), layout="constrained"
+)
+
+# Input drift
+ax_psi.plot(dates, report["psi"], marker="o", color="tab:blue")
+ax_psi.axhline(
+    0.05, color="red", linestyle="--",
+    label="Proposed PSI alert"
+)
+ax_psi.set_ylabel("PSI")
+ax_psi.set_ylim(bottom=0)
+ax_psi.legend()
+ax_psi.grid(alpha=0.2)
+
+# Model performance
+ax_f1.plot(dates, report["macro_f1"], marker="o", color="tab:green")
+ax_f1.axhline(
+    0.50, color="red", linestyle="--",
+    label="Macro-F1 floor"
+)
+ax_f1.set_ylabel("Macro-F1")
+ax_f1.set_xlabel("Week starting")
+ax_f1.legend()
+ax_f1.grid(alpha=0.2)
+
+# Hollow markers identify partial weeks.
+ax_psi.scatter(
+    dates[partial], report.loc[partial, "psi"],
+    facecolors="white", edgecolors="tab:blue", zorder=3
+)
+ax_f1.scatter(
+    dates[partial], report.loc[partial, "macro_f1"],
+    facecolors="white", edgecolors="tab:green", zorder=3
+)
+
+ax_f1.set_xticks(
+    dates,
+    dates.dt.strftime("%d-%m"),
+    rotation=45,
+    ha="right"
+)
+
+fig.suptitle(
+    f"Weekly input drift and model performance — champion v{version.version}\n"
+    "October–December 2025 | Hollow markers indicate partial weeks"
+)
+
+plot_path = output_dir / "weekly-drift.png"
+fig.savefig(plot_path, dpi=200)
+plt.close(fig)
+
 # Preserve the experiment evidence in MLflow.
 with mlflow.start_run(run_name="weekly-drift") as run:
     mlflow.log_params({
@@ -150,4 +214,5 @@ with mlflow.start_run(run_name="weekly-drift") as run:
     })
 
     mlflow.log_artifact(str(report_path))
+    mlflow.log_artifact(str(plot_path))
     print(f"MLflow run ID: {run.info.run_id}")
