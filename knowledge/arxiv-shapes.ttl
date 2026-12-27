@@ -1,0 +1,37 @@
+@prefix kb: <https://example.org/research-assistant/vocab/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kb:PaperShape a sh:NodeShape ;
+    sh:targetClass kb:Paper ;
+    sh:property [
+        sh:path kb:firstSubmittedAt ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime
+    ] ;
+    sh:property [
+        sh:path kb:hasPrimaryCategory ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class kb:Category
+    ] .
+
+kb:VersionShape a sh:NodeShape ;
+    sh:targetClass kb:Version ;
+    sh:property [
+        sh:path kb:submittedAt ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTime
+    ] .
+
+kb:CategoryShape a sh:NodeShape ;
+    sh:targetClass kb:Category ;
+    sh:property [
+        sh:path kb:categoryCode ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .

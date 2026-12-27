@@ -46,3 +46,8 @@ jobs:
         env:
           GATE_POLICY: ${{ inputs.gate_policy || 'per-category' }}
         run: make ci PYTHON=python GATE_POLICY="$GATE_POLICY"
+
+      - name: Validate RDF knowledge graph with SHACL
+        run: |
+          python scripts/build_knowledge_release.py kg-v1.1
+          python -m pyshacl -s knowledge/arxiv-shapes.ttl -df nt artifacts/knowledge/kg-v1.1.nt

@@ -70,6 +70,8 @@ def build_knowledge_graph(papers, versions, categories, authorship=None):
         if row.is_primary:
             graph.add((paper_uri, KB.hasPrimaryCategory, category_uri))
         graph.add((category_uri, RDF.type, KB.Category))
+        category_code = "" if row.category == "cs.IR" else row.category
+        graph.add((category_uri, KB.categoryCode, Literal(category_code, datatype=XSD.string)))
 
 
     if authorship is not None:
