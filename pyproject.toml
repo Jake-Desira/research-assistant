@@ -16,6 +16,7 @@ dependencies = [
     "PyYAML>=6.0.3,<7",
     "joblib>=1.6.0,<2",
     "kagglehub>=1.0.3,<2",
+    "rdflib>=7.6.0",
 ]
 
 [project.optional-dependencies]
