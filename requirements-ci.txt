@@ -121,3 +121,6 @@ Werkzeug==3.1.9
 yarl==1.25.1
 zipp==4.1.2
 rdflib==7.6.0
+html5rdf==1.2.1
+owlrl==7.6.2
+pyshacl==0.40.2
