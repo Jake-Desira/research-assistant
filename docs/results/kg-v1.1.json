@@ -1,0 +1,12 @@
+{
+  "release": "kg-v1.1",
+  "snapshot_version": 309,
+  "snapshot_md5": "a1d67fb3a320b2ae47ec6cf0b0723487",
+  "first_submission_utc_start_inclusive": "2025-10-01",
+  "first_submission_utc_end_exclusive": "2026-01-01",
+  "version_submission_utc_end_exclusive": "2026-01-01",
+  "paper_count": 17020,
+  "triple_count": 318210,
+  "fingerprint_method": "SHA-256 of sorted UTF-8 N-Triples with LF line endings",
+  "graph_sha256": "9fd9a864e66435a52878b7331490cfcb151b286547ffff8ae3c49d9dbc8ab387"
+}
